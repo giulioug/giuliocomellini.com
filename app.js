@@ -23,7 +23,7 @@ const CONFIG = {
     ['2015 – 2019', 'B.A. in Journalism, Universidad Abat Oliba (Barcelona).'],
     ['2008 – 2014', 'Spent a few years reporting on the lovely Italian amateur sports journalism underground for 4 different publications. Started as a junior (because I was 16) and ended up as Editorial Head for one.'],
   ],
-  skills: ['Product management', 'Data strategy', 'Private markets', 'Infrastructure finance', 'Real assets', 'AI / data products', 'Go-to-market', 'Team leadership', 'Lobbying to bring back Windows XP'],
+  skills: ['Product management', 'Data strategy', 'Private markets', 'Infrastructure finance', 'Real assets', 'AI / data products', 'Go-to-market', 'Team leadership'],
   languages: 'Italian (native) · English · Spanish · Catalan (a bit - una mica)',
 
   visited: ['Italy', 'Spain', 'United States of America', 'Netherlands', 'Mexico', 'Costa Rica', 'Cuba', 'Brazil', 'South Africa', 'Morocco', 'Egypt', 'Tunisia', 'Greece', 'France', 'Portugal', 'United Kingdom', 'Germany', 'Switzerland', 'Austria', 'Croatia', 'Czechia', 'Hungary', 'Denmark', 'Sweden', 'Mongolia', 'Belgium'],
