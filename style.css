@@ -181,3 +181,5 @@ details.faq p{margin:8px 12px}
 .icon svg image,.tb-task svg image{image-rendering:auto}
 .avatar,.sm-av{border-radius:50%}
 .avatar img,.sm-av img{border-radius:50%}
+
+.entry{margin:8px 0}.entry-h{display:flex;gap:4px;flex-wrap:wrap}.entry-d{margin-left:auto;color:#555}.entry p{margin:2px 0 0}

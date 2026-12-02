@@ -12,7 +12,7 @@ const CONFIG = {
   about: [
     "Hey, I'm Giulio. Born in Italy, journalism degree in Barcelona, and somehow I ended up running data teams in New York and building AI products in Amsterdam. Turns out asking good questions and checking your sources is a pretty transferable skill.",
     "I spent years in infrastructure, energy, and private markets data (ION Group / Infralogic, then GRESB), where my job was basically to translate data into something people can trust and make decisions with.",
-    "These days I co-founded Control F, which uses AI to extract data from boring documents so you don't have to, and I build games on the side. Mostly football-related, because priorities.",
+    "These days I co-founded Control F, which uses AI to extract data from boring documents so you don't have to, and I build games on the side.",
   ],
   background: [
     ['Mar 2026', 'Co-founded Control F (Amsterdam), the first automated, evidence-based metric extraction tool for private market funds data.'],
@@ -23,7 +23,18 @@ const CONFIG = {
     ['2015 – 2019', 'B.A. in Journalism, Universidad Abat Oliba (Barcelona).'],
     ['2008 – 2014', 'Spent a few years reporting on the lovely Italian amateur sports journalism underground for 4 different publications. Started as a junior (because I was 16) and ended up as Editorial Head for one.'],
   ],
-  skills: ['Product management', 'Data strategy', 'Private markets', 'Infrastructure finance', 'Real assets', 'AI / data products', 'Go-to-market', 'Team leadership'],
+  work: [
+    ['Mar 2026 – present', 'Co-founder', 'Control F (Amsterdam)', 'The first automated, evidence-based metric extraction tool for private market funds data.'],
+    ['2025 – 2026', 'Product Director, Infrastructure', 'GRESB (Amsterdam)', 'Real assets sustainability products and data; a few panels and stages along the way.'],
+    ['2019 – 2025', 'Head of Data Strategy, Infra & Energy', 'ION Group / Infralogic (New York)', 'Started as an intern, left as Head of Data Strategy leading a 17-person global team.'],
+    ['2008 – 2014', 'Sports journalist, later Editorial Head', 'Italian amateur sports press', 'Reported for 4 different publications, starting at 16.'],
+  ],
+  education: [
+    ['2024 – 2026', 'Executive MBA, Entrepreneurship', 'Amsterdam Business School', ''],
+    ['2019', 'Study abroad', 'Manhattan University, New York', ''],
+    ['2015 – 2019', 'B.A. in Journalism', 'Universidad Abat Oliba (Barcelona)', ''],
+  ],
+  skills: ['Product management', 'Data strategy', 'Private markets', 'Infrastructure finance', 'Real assets', 'AI / data products', 'Go-to-market', 'Team leadership', 'Data reconciliation'],
   languages: 'Italian (native) · English · Spanish · Catalan (a bit - una mica)',
 
   visited: ['Italy', 'Spain', 'United States of America', 'Netherlands', 'Mexico', 'Costa Rica', 'Cuba', 'Brazil', 'South Africa', 'Morocco', 'Egypt', 'Tunisia', 'Greece', 'France', 'Portugal', 'United Kingdom', 'Germany', 'Switzerland', 'Austria', 'Croatia', 'Czechia', 'Hungary', 'Denmark', 'Sweden', 'Mongolia', 'Belgium'],
@@ -47,7 +58,7 @@ const CONFIG = {
       ] },
     { q: 'How Italian do I feel?',
       a: [
-        "Football, coffee and fashion, but not one of those who cries on TikTok while spaghetti gets broken.",
+        "Passionate about football, coffee and fashion, but not one of those who cries on TikTok while spaghetti gets broken.",
         "And if you like pineapple on pizza, go ahead: add your pineapple on your pizza. <i>*dies inside*</i>",
       ] },
   ],
@@ -77,7 +88,7 @@ const CONFIG = {
       tags: ['Voice', 'AI', 'Party game'],
       blurb: "A trivia game you play entirely by talking. An AI host reads out the questions, listens to your answers and judges them, even if you say it in a slightly creative way. You choose difficulty, category, number of players and number of questions just by speaking. No screen-tapping, great with friends and a drink.",
       bullets: [],
-      url: 'https://voicetrivia.co', btn: 'Play at voicetrivia.co' },
+      btn: 'Currently down' },
     { id: 'realm', group: 'games', name: 'The Realm', icon: 'realm', logo: 'assets/realm-logo.png', year: '2026', status: 'Private, by invitation',
       tags: ['Strategy', 'Multiplayer', 'Browser + mobile'],
       blurb: "A kingdom that grows over time. The Realm (Il Regno in Italian) is played in the browser and on your phone, together with a group of friends. Time keeps running even when you're away: harvests ripen, buildings get finished, wars get resolved. No shortcuts, everything takes real time.",
@@ -129,6 +140,7 @@ function page(id, title, icon, html, opts = {}) {
 
 const linkBtns = Object.entries(CONFIG.links).map(([k, v]) => `<a class="btn" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
 const avatarSVG = () => (window.AVATARS && AVATARS[CONFIG.avatar]) || esc(CONFIG.name[0]);
+const entries = (rows) => rows.map(([d, role, org, t]) => `<div class="entry"><div class="entry-h"><b>${esc(role)}</b>${org ? ` · ${esc(org)}` : ''}<span class="entry-d">${esc(d)}</span></div>${t ? `<p>${esc(t)}</p>` : ''}</div>`).join('');
 const timeline = () => `<table class="props">${CONFIG.background.map(([d, t]) => `<tr><td>${esc(d)}</td><td>${esc(t)}</td></tr>`).join('')}</table>`;
 
 page('about', 'About Me - Notepad', 'notepad', `
@@ -137,8 +149,7 @@ page('about', 'About Me - Notepad', 'notepad', `
       <div><h1>${esc(CONFIG.name)}</h1><div>${esc(CONFIG.tagline)}</div></div></div>
     ${CONFIG.about.map((p) => `<p>${esc(p)}</p>`).join('')}
     <h2>The short timeline</h2>${timeline()}
-    <h2>Things I'm good at</h2><div class="tags">${CONFIG.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
-    <h2>Languages</h2><p>${esc(CONFIG.languages)}</p>
+    <h2>Things I'm passionate about</h2><div class="tags">${[...CONFIG.skills, 'Lobbying to bring back Windows XP'].map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
   </div>`, { w: 640, h: 500, menu: ['File', 'Edit', 'Search', 'Help'], status: 'Ln 1, Col 1' });
 
 page('faq', 'FAQ - Help and Support', 'help', `
@@ -154,9 +165,10 @@ page('contact', 'Contact', 'mail', `
     <div class="btnrow">${linkBtns}</div></div>`, { w: 440, h: 290 });
 
 page('resume', 'Resume.doc - WordPad', 'doc', `
-  <div class="doc"><h1>${esc(CONFIG.name)}</h1><div>${esc(CONFIG.tagline)}</div>
+  <div class="doc"><h1>${esc(CONFIG.name)}</h1><div>${esc(CONFIG.tagline.replace(' (and Torino FC sufferer)', ''))}</div>
     <div class="btnrow" style="margin:10px 0"><a class="btn" href="assets/Giulio-Comellini-Resume.pdf" download>Download PDF</a></div>
-    <h2>Experience &amp; education</h2>${timeline()}
+    <h2>Work experience</h2>${entries(CONFIG.work)}
+    <h2>Education</h2>${entries(CONFIG.education)}
     <h2>Skills</h2><p>${CONFIG.skills.map(esc).join(' · ')}</p>
     <h2>Languages</h2><p>${esc(CONFIG.languages)}</p></div>`, { w: 620, h: 500, menu: ['File', 'Edit', 'View', 'Insert', 'Format', 'Help'] });
 
@@ -486,3 +498,9 @@ setTimeout(finishBoot, 1900);
 const sd = document.getElementById('shutdown');
 function shutdown() { sd.hidden = false; }
 sd.addEventListener('click', () => { sd.hidden = true; Object.keys(open).forEach(closeApp); boot.classList.remove('done'); boot.querySelector('i').style.animation = 'none'; void boot.offsetWidth; boot.querySelector('i').style.animation = ''; setTimeout(finishBoot, 1900); });
+
+/* FAQ: bring an opened answer's start into view */
+document.addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (d && d.matches && d.matches('details.faq') && d.open) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}, true);
