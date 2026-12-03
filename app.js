@@ -239,6 +239,7 @@ function openApp(id) {
   if (id === 'shutdown') return shutdown();
   const a = apps[id];
   if (!a) return;
+  window.gcTrack && window.gcTrack(id);
   if (open[id]) { restore(id); return; }
 
   const el = document.createElement('div');
